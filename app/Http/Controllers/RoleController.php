@@ -12,11 +12,14 @@ use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 
-class RoleController extends Controller
+class RoleController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return [new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])];
+        return [
+            new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy']),
+            new Middleware('throttle:10,1', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ];
     }
     // Display all roles with permission and user counts
     public function index()

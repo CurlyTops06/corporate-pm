@@ -15,7 +15,10 @@ class DepartmentController extends Controller implements HasMiddleWare
 {
     public static function middleware(): array
     {
-        return [new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])];
+        return [
+            new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy']),
+            new Middleware('throttle:10,1', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ];
     }
     // List all departments with employee count and head employee name
     public function index()

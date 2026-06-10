@@ -18,7 +18,10 @@ class EmployeeController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
-        return [new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])];
+        return [
+            new Middleware('permission:manage departments', only: ['index', 'create', 'store', 'edit', 'update', 'destroy']),
+            new Middleware('throttle:10,1', only: ['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ];
     }
     // Display a paginated list of all employees
     public function index(): Response

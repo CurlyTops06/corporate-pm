@@ -123,7 +123,7 @@ export default function Create({ departments, availableUsers }: Props) {
                         <div>
                             <label className="block font-medium">Phone</label>
                             <input
-                                type="number"
+                                type="text"
                                 value={data.phone}
                                 onChange={(e) =>
                                     setData('phone', e.target.value)

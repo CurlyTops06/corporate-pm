@@ -27,6 +27,7 @@ import roles from '@/routes/roles';
 import departments from '@/routes/departments';
 import projects from '@/routes/projects';
 import tasks from '@/routes/tasks';
+import users from '@/routes/users';
 
 // const mainNavItems: NavItem[] = [
 //     {
@@ -91,12 +92,12 @@ const mainNavItems: NavItem[] = [
         icon: KeyRound,
         permission: 'manage departments',
     },
-    // {
-    //     title: 'Users',
-    //     href: Users.index(),
-    //     icon: KeyRound,
-    //     permission: 'manage users',
-    // },
+    {
+        title: 'Users',
+        href: users.index(),
+        icon: KeyRound,
+        permission: 'manage users',
+    },
     {
         title: 'Roles',
         href: roles.index(),
